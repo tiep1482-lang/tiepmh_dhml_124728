@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page: Thiết Kế Slide Bằng AI</title>
+    <style>
+        :root {
+            --viettel-red: #EE0033;
+            --white: #FFFFFF;
+            --black: #000000;
+            --light-bg: #F5F5F5;
+            --gray: #666666;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--black);
+            background-color: var(--white);
+        }
+
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 1.5rem;
+            color: var(--viettel-red);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .btn-cta {
+            background-color: var(--viettel-red);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .hero {
+            padding: 80px 5%;
+            text-align: center;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .eyebrow {
+            color: var(--viettel-red);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .subheadline {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        section {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--viettel-red);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--light-bg);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 15px 0;
+            color: var(--viettel-red);
+        }
+
+        .naming-rule {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--viettel-red);
+            color: white;
+        }
+
+        tr:nth-child(even) {background-color: #f2f2f2;}
+
+        .steps {
+            display: flex;
+            justify-content: space-around;
+            counter-reset: step-counter;
+        }
+
+        .step-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .step-item::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            width: 40px;
+            height: 40px;
+            background: var(--viettel-red);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 0.8rem;
+        }
+
+        .warning {
+            color: #d9534f;
+            font-weight: bold;
+            border-left: 4px solid #d9534f;
+            padding-left: 10px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .grid-3, .steps {
+                grid-template-columns: 1fr;
+                display: block;
+            }
+            nav { display: none; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AI VIBE Training</div>
+        <nav>
+            <ul>
+                <li><a href="#muc-tieu">Mục tiêu</a></li>
+                <li><a href="#cau-truc">Cấu trúc</a></li>
+                <li><a href="#thang-diem">Thang điểm</a></li>
+                <li><a href="#quy-trinh">Quy trình</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="btn-cta">Nộp bài ngay</a>
+    </header>
+
+    <section class="hero">
+        <span class="eyebrow">Thông tin dành cho Học viên AI VIBE</span>
+        <h1>Khóa Đào Tạo: Thiết Kế Slide Bằng AI</h1>
+        <p class="subheadline">Hướng dẫn nộp bài tập và bộ tiêu chí chấm điểm chuẩn để hoàn thành khóa học xuất sắc.</p>
+        <a href="#" class="btn-cta" style="padding: 15px 30px; font-size: 1.1rem;">Nộp bài ngay</a>
+    </section>
+
+    <section id="muc-tieu">
+        <h2 class="section-title">Mục Tiêu Hoàn Thành Khóa Học</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Kỹ năng</h3>
+                <p>Nắm vững kỹ năng thiết kế Slide bằng AI chuyên nghiệp.</p>
+            </div>
+            <div class="card">
+                <h3>Điểm số</h3>
+                <p>Cơ hội đạt điểm tối đa (10/10) với sản phẩm Landing Page cộng thêm.</p>
+            </div>
+            <div class="card">
+                <h3>Chứng nhận</h3>
+                <p>Nhận chứng nhận từ hệ thống chấm điểm tự động của Viettel.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cau-truc" style="background-color: var(--light-bg);">
+        <h2 class="section-title">Cấu Trúc Sản Phẩm & Quy Tắc File</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <ul>
+                <li><strong>Sản phẩm 1 (SP1):</strong> Slide (Bắt buộc) - Tối thiểu 8 slide.</li>
+                <li><strong>Sản phẩm 2 (SP2):</strong> Landing Page (Cộng thêm).</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>Quy tắc đặt tên file:</strong></p>
+            <div class="naming-rule">
+                [MaNV]__[Email]__[LoaiSP]__[TenSanPham].[duoi]
+            </div>
+            <p><em>Ví dụ: 123456__nguyenvana@viettel.com.vn__SLIDE__BaocaoKetQuaQ1.pptx</em></p>
+        </div>
+    </section>
+
+    <section id="thang-diem">
+        <h2 class="section-title">Thang Điểm Chấm Bài</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng mục</th>
+                        <th>Tiêu chí chi tiết</th>
+                        <th>Điểm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="4"><strong>Nhóm Slide (8đ)</strong></td>
+                        <td>Cấu trúc</td>
+                        <td>2.5</td>
+                    </tr>
+                    <tr>
+                        <td>Nội dung</td>
+                        <td>2.5</td>
+                    </tr>
+                    <tr>
+                        <td>Thiết kế</td>
+                        <td>2.0</td>
+                    </tr>
+                    <tr>
+                        <td>Hoàn thiện</td>
+                        <td>1.0</td>
+                    </tr>
+                    <tr>
+                        <td rowspan="3"><strong>Landing Page (+2đ)</strong></td>
+                        <td>Thành phần</td>
+                        <td>0.75</td>
+                    </tr>
+                    <tr>
+                        <td>UX</td>
+                        <td>0.75</td>
+                    </tr>
+                    <tr>
+                        <td>Triển khai</td>
+                        <td>0.5</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="warning">Cảnh báo: Tuyệt đối không sao chép bài. Hệ thống tự động phát hiện gian lận.</p>
+        </div>
+    </section>
+
+    <section id="quy-trinh" style="background-color: var(--light-bg);">
+        <h2 class="section-title">3 Bước Nộp Bài Đơn Giản</h2>
+        <div class="steps">
+            <div class="step-item">
+                <h4>Bước 1</h4>
+                <p>Kiểm tra định dạng và dung lượng file (&lt;2MB).</p>
+            </div>
+            <div class="step-item">
+                <h4>Bước 2</h4>
+                <p>Nộp vào thư mục Google Drive theo hướng dẫn.</p>
+            </div>
+            <div class="step-item">
+                <h4>Bước 3</h4>
+                <p>Nhận phản hồi xác nhận qua Email cá nhân.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2024 AI VIBE Training - Viettel Networks</p>
+        <div class="footer-links">
+            <a href="#">Chính sách bảo mật</a> | 
+            <a href="#">Điều khoản sử dụng</a>
+        </div>
+        <p>Liên hệ: [Hotline/Email hỗ trợ chưa bổ sung]</p>
+    </footer>
+
+</body>
+</html>
